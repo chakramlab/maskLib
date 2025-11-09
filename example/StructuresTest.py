@@ -380,3 +380,6 @@ for i in range(8,16):
 # write all chips
 w.populate()
 w.save()
+
+from maskLib.point_logger import write_points
+write_points("points_list.txt")

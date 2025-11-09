@@ -5,6 +5,7 @@ Created on Fri Jan  5 12:35:23 2018
 @author: sasha
 """
 import math
+import os
 
 from dxfwrite import const
 #force all 2D polylines by disabling 3D polyline flags
@@ -15,7 +16,50 @@ from dxfwrite import DXFEngine as dxf
 from dxfwrite.vector2d import vadd,midpoint,vmul_scalar,vsub
 from dxfwrite.algebra import rotate_2d
 
+import ezdxf
+from ezdxf.addons import text2path
+from ezdxf.math import Matrix44
+# from ezdxf.gfxattribs import GfxAttribs
+from ezdxf.tools import text
+# from ezdxf.enums import MTextEntityAlignment
+#from ezdxf.tools.fonts import FontMeasurements, FontProperties
 
+import math
+
+from dxfwrite import const
+#force all 2D polylines by disabling 3D polyline flags
+const.POLYLINE_3D_POLYLINE=0
+
+from dxfwrite import DXFEngine as dxf
+
+from dxfwrite.vector2d import vadd,midpoint,vmul_scalar,vsub
+from dxfwrite.algebra import rotate_2d
+
+import ezdxf
+from ezdxf.addons import text2path
+from ezdxf.math import Matrix44
+# from ezdxf.gfxattribs import GfxAttribs
+from ezdxf.tools import text
+# from ezdxf.enums import MTextEntityAlignment
+
+import math
+
+from dxfwrite import const
+#force all 2D polylines by disabling 3D polyline flags
+const.POLYLINE_3D_POLYLINE=0
+
+from dxfwrite import DXFEngine as dxf
+
+from dxfwrite.vector2d import vadd,midpoint,vmul_scalar,vsub
+from dxfwrite.algebra import rotate_2d
+
+import ezdxf
+from ezdxf.addons import text2path
+from ezdxf.math import Matrix44
+# from ezdxf.gfxattribs import GfxAttribs
+from ezdxf.tools import text
+# from ezdxf.enums import MTextEntityAlignment
+from dxfwrite import DXFEngine as engine
 
 # ===============================================================================
 #  LOOKUP DICTIONARIES FOR COMMON TERMS 
@@ -97,7 +141,7 @@ def skewRect(corner,width,height,offset,newLength,edge=1,**kwargs):
 # ===============================================================================
 class Wafer:
 
-    def __init__(self,name,path,chipWidth,chipHeight,waferDiameter=50800,padding=2500,sawWidth=203.2,frame=True,markers=True,solid=False,multiLayer=True,singleChipRow=False,singleChipColumn=False):
+    def __init__(self,name,path,chipWidth,chipHeight,waferDiameter=50800,padding=2500,sawWidth=203.2,frame=True,markers=True,solid=False,multiLayer=True,singleChipRow=False,singleChipColumn=False,centerChip=False,**kwargs):
         # initialize drawing
         self.fileName = name
         self.path = path
@@ -112,6 +156,11 @@ class Wafer:
         self.waferDiameter = waferDiameter
         self.padding = padding
         self.sawWidth = sawWidth
+        # if centerChip:
+        #     self.chipX = -0.5*(chipWidth + sawWidth)
+        #     self.chipY = -0.5*(chipHeight + sawWidth)
+        # else:
+        self.centerChip = centerChip
         self.chipX = chipWidth + sawWidth
         self.chipY = chipHeight + sawWidth
         self.frame = frame              #draw frame layer?
@@ -126,12 +175,14 @@ class Wafer:
         self.layerColors = {'0':7} #colors corresponding to layers
         self.layerNums = {'0':0} #colors corresponding to layers
         self.defaultLayer = '0' #default layer to draw chips on
+        self.FRAME_LAYER = kwargs.get('FRAME_LAYER', ['WAFER_FRAME', 8, 1])  # default frame layer
         
         # initialize private variables
         self.chipPts = [] #chip offsets, measring from lower left corner
         self.chipColumns = [] #chip columns
         self.chips = [] #cached chip references
         self.defaultChip = None
+        
         
         
     # for changing wafer properties later
@@ -217,9 +268,11 @@ class Wafer:
             for i in range(len(self.chipPts)):
                 self.chips.append(self.defaultChip)
     
-    def init(self, FRAME_LAYER=['FRAME',8,-1], MARKER_LAYER=['MARKERS',5,-1]):
+    def init(self, FRAME_LAYER=None, MARKER_LAYER=['MARKERS',5,-1]):
         #self.frame and self.markers override presence/absence of FRAME_LAYER/MARKER_LAYER params
         #verify frame is off is multilayer is off
+        if FRAME_LAYER is None:
+            FRAME_LAYER = self.FRAME_LAYER
         self.frame = self.multiLayer and self.frame or 0
         #finish setup of DXF file
         if self.multiLayer:
@@ -283,7 +336,9 @@ class Wafer:
         #setup the viewport
         self.drawing.add_vport('*ACTIVE',ucs_icon=0,circle_zoom=1000,grid_on=1,center_point=(0,0),aspect_ratio=2*(self.waferDiameter))
     
-    def initChipOnly(self,center=False, FRAME_LAYER=['FRAME',8,-1], MARKER_LAYER=['MARKERS',5,-1]):
+    def initChipOnly(self,center=False, FRAME_LAYER=None, MARKER_LAYER=['MARKERS',5,-1]):
+        if FRAME_LAYER is None:
+            FRAME_LAYER = self.FRAME_LAYER
         #self.frame and self.markers override presence/absence of FRAME_LAYER/MARKER_LAYER params
         #initialize drawing assuming we only want to draw a single chip
         #verify frame is off is multilayer is off
@@ -376,8 +431,15 @@ class Wafer:
                 self.drawing.add(dxf.insert('DICINGBORDER',insert=(pt[0],pt[1]),layer=self.lyr(layer)))
                 
     def writeChip(self,chip,index):
-        #insert a chip at specified index
-        self.drawing.add(dxf.insert(chip.ID,insert=self.chipSpace(self.chipPts[index]),layer=self.lyr(chip.layer)))
+        # #insert a chip at specified index
+        # self.drawing.add(dxf.insert(chip.ID,insert=self.chipSpace(self.chipPts[index]),layer=self.lyr(chip.layer)))
+        # If centerChip, offset so chip center is at chipPts[index]
+        if getattr(self, 'centerChip', False):
+            offset = (self.chipX / 2, self.chipY / 2)
+            insert_pt = (self.chipPts[index][0] - offset[0], self.chipPts[index][1] - offset[1])
+        else:
+            insert_pt = tuple(self.chipPts[index])
+        self.drawing.add(dxf.insert(chip.ID, insert=self.chipSpace(insert_pt), layer=self.lyr(chip.layer)))
         
     #write all chips in the chips buffer
     def populate(self):
@@ -465,57 +527,116 @@ class Wafer:
         self.addLayer(BRLAYER,brcolor)
         self.BRLAYER=BRLAYER
         self.addLayer(RRLAYER,rrcolor)
-        self.RRLAYER=RRLAYER
-
-    
+        self.RRLAYER=RRLAYER        
 # ===============================================================================
 #  CHIP CLASS  
 #       basic class with a blank chip
 # ===============================================================================
         
+import ezdxf
+from ezdxf.addons import text2path
+from ezdxf.tools.fonts import FontFace
+from maskLib.utilities import snap_to_grid  # <-- add this import
+
 class Chip:
-    #contains 
-    chipID = '0'
-    width = 0
-    height = 0
-    layer = '0'
-    center = (0,0)
-    structures = [] 
-    #cached chip propoerties
-    solid = 1
-    frame = 1
-    def __init__(self,wafer,chipID,layer,structures=None,defaults=None, FRAME_NAME='FRAME'):
+    def __init__(self, wafer, chipID, layer, structures=None, defaults=None, FRAME_NAME='703/0', grid_size_small=.005, grid_size_large=.050,centerChip=True):
         self.wafer = wafer
         self.width = wafer.chipX - wafer.sawWidth
         self.height = wafer.chipY - wafer.sawWidth
-        self.chipID = chipID #string (usually)
-        self.ID = 'CHIP_'+str(chipID)
+        self.chipID = chipID  # String (usually)
+        self.centerChip = centerChip
+        self.ID = 'CHIP_' + str(chipID)
         self.solid = wafer.solid
         self.frame = wafer.frame
         self.layer = layer
+        
+        self.grid_size_small = grid_size_small  # nm, default 5
+        self.grid_size_large = grid_size_large  # nm, default 100
+
         if defaults is None:
             self.defaults = {}
         else:
             self.defaults = defaults.copy()
-        #setup centering
-        self.center = (self.width/2,self.height/2)
-        #initialize the block
+        # Setup centering
+        self.center = (self.width / 2, self.height / 2)
+        # Initialize the block
         self.chipBlock = dxf.block(self.ID)
         
-        #setup structures
+        if centerChip:
+            self.origin_offset = (-self.width / 2, -self.height / 2)
+        else:
+            self.origin_offset = (0, 0)
+
+        # Setup structures
         if structures is not None:
             self.structures = structures
             
-        #add a debug frame for actual chip area
+        # Add a debug frame for actual chip area
         if wafer.frame:
-            self.add(dxf.rectangle((0,0),self.width,self.height,layer=wafer.lyr(FRAME_NAME)))
-    
-    def save(self,wafer,drawCopyDXF=False,dicingBorder=True,center=False, FRAME_LAYER=['FRAME',8,-1], MARKER_LAYER=['MARKERS',5,-1]):
+            if centerChip:
+                # Center the frame around the origin
+                self.add(dxf.rectangle((-self.width / 2, -self.height / 2), self.width, self.height, layer=wafer.lyr(FRAME_NAME)))
+            else:
+                self.add(dxf.rectangle((0, 0), self.width, self.height, layer=wafer.lyr(FRAME_NAME)))
+
+    def add_structure(self, structure):
+        self.structures.append(structure)
+
+    def draw(self):
+        for structure in self.structures:
+            structure.draw(self)
+
+    # def add_chip_label(self, text, position, height=10, layer='TEXT'):
+    #     # Define font properties
+    #     font_face = FontFace(family='Arial')
+        
+    #     # Convert text to paths
+    #     paths = text2path.make_paths_from_str(text, font=font_face, size=height)
+    #     for path in paths:
+    #         points = list(path.flattening(0.01))  # Flatten the path to get the points
+    #         self.wafer.drawing.add(dxf.polyline(points, layer=layer))
+    # GOODONEdef add_chip_label(self, text, position, height=10, layer='TEXT'):
+    #     font_face = FontFace(family='Arial')
+    #     paths = text2path.make_paths_from_str(text, font=font_face, size=height)
+    #     for path in paths:
+    #         points = list(path.flattening(0.01))
+    #         self.chipBlock.add(dxf.polyline(points, layer=layer)) # Add to chipBlock instead of wafer.drawing
+    def add_chip_label(self, text, position, height=10, layer='98/0'):
+        font_face = FontFace(family='Arial')
+        paths = text2path.make_paths_from_str(text, font=font_face, size=height)
+        
+        # Calculate the bounding box of the text paths
+        min_x = float('inf')
+        min_y = float('inf')
+        max_x = float('-inf')
+        max_y = float('-inf')
+
+        for path in paths:
+            for point in path.flattening(0.01):
+                min_x = min(min_x, point.x)
+                min_y = min(min_y, point.y)
+                max_x = max(max_x, point.x)
+                max_y = max(max_y, point.y)
+
+        text_width = max_x - min_x
+        text_height = max_y - min_y
+
+        # Calculate the offset to center the text at the position
+        offset_x = position[0] - text_width / 2
+        offset_y = position[1] - text_height / 2
+
+        for path in paths:
+            points = list(path.flattening(0.01))
+            # Apply the offset to each point in the path
+            offset_points = [(point.x + offset_x, point.y + offset_y) for point in points]
+            self.chipBlock.add(dxf.polyline(offset_points, layer=layer, flags=1))
+
+    def save(self, wafer, drawCopyDXF=False, dicingBorder=True, center=False, FRAME_LAYER=['703/0', 8, -1], MARKER_LAYER=['MARKERS', 5, -1]):
         wafer.drawing.blocks.add(self.chipBlock)
         if drawCopyDXF:
-            #make a copy DXF with only the chip
-            temp_wafer = Wafer(wafer.fileName+'_'+self.ID,wafer.path,10,10)
-            #height and width don't matter since the next line copies all settings
+            # Make a copy DXF with only the chip
+            temp_wafer = Wafer(wafer.fileName + '_' + self.ID, wafer.path, 10, 10)
+            # Height and width don't matter since the next line copies all settings
             temp_wafer.copyPropertiesFrom(wafer)
             temp_wafer.drawing.blocks.add(self.chipBlock)
             temp_wafer.initChipOnly(center=center, FRAME_LAYER=FRAME_LAYER, MARKER_LAYER=MARKER_LAYER)
@@ -525,14 +646,27 @@ class Chip:
             temp_wafer.populate()
             temp_wafer.save()
         return self
-        
-    def add(self,obj,structure=None,length=None,offsetVector=None,absolutePos=None,angle=0,newDir=None):
+
+    def add(self, obj, structure=None, length=None, offsetVector=None, absolutePos=None, angle=0, newDir=None, use_large_grid=True):
+        # Snap points and origin to grid if present
+        gs = self.grid_size_large if use_large_grid else self.grid_size_small
+        if hasattr(obj, 'points') and obj.points is not None:
+            obj.points = [snap_to_grid((pt[0] + self.origin_offset[0], pt[1] + self.origin_offset[1]), gs) for pt in obj.points]
+        if hasattr(obj, 'origin') and obj.origin is not None:
+            obj.origin = snap_to_grid((obj.origin[0] + self.origin_offset[0], obj.origin[1] + self.origin_offset[1]), gs)
         self.chipBlock.add(obj)
+        # Snap points and origin if present
+        # gs = self.grid_size_large if use_large_grid else self.grid_size_small
+        # if hasattr(obj, 'points') and obj.points is not None:
+        #     obj.points = [snap_to_grid(pt, gs) for pt in obj.points]
+        # if hasattr(obj, 'origin') and obj.origin is not None:
+        #     obj.origin = snap_to_grid(obj.origin, gs)
+        # self.chipBlock.add(obj)
         def struct():
-            if isinstance(structure,Structure):
+            if isinstance(structure, Structure):
                 return structure
-            elif isinstance(structure,tuple):
-                return Structure(self,structure)
+            elif isinstance(structure, tuple):
+                return Structure(self, structure)
             else:
                 return self.structures[structure]
         if length is not None:
@@ -541,45 +675,44 @@ class Chip:
             struct().translatePos(vector=offsetVector, angle=angle, newDir=newDir)
         elif absolutePos is not None:
             struct().updatePos(newStart=absolutePos, angle=angle, newDir=newDir)
-        
-    #return chip centered coordinates in chip space
-    def centered(self,xy=(0,0)):
-        return (xy[0]+self.center[0],xy[1]+self.center[1])
-    
-    #return chip centered x coordinate in chip space
-    def cx(self,x):
+
+    # Return chip centered coordinates in chip space
+    def centered(self, xy=(0, 0)):
+        return (xy[0] + self.center[0], xy[1] + self.center[1])
+
+    # Return chip centered x coordinate in chip space
+    def cx(self, x):
         return self.center[0] + x
-    
-    #return chip centered y coordinate in chip space
-    def cy(self,y):
+
+    # Return chip centered y coordinate in chip space
+    def cy(self, y):
         return self.center[1] + y
-    
-    #chip space:
-    #coordinates centered on corner of actual chip
-    def chipSpace(self,xy):
-        return (xy[0]+self.wafer.sawWidth/2,xy[1]+self.wafer.sawWidth/2)
-    
-    #get structure by index
-    def structure(self,i):
+
+    # Chip space:
+    # Coordinates centered on corner of actual chip
+    def chipSpace(self, xy):
+        return (xy[0] + self.wafer.sawWidth / 2, xy[1] + self.wafer.sawWidth / 2)
+
+    # Get structure by index
+    def structure(self, i):
         return self.structures[i]
-    
-    #get structure start by index
-    def getStart(self,i):
+
+    # Get structure start by index
+    def getStart(self, i):
         return self.structures[i].start
-    
-    #get structure direction by index
-    def getDir(self,i):
+
+    # Get structure direction by index
+    def getDir(self, i):
         return self.structures[i].direction
-    
-    #get background color from layer
-    def bg(self,layerName=None):
+
+    # Get background color from layer
+    def bg(self, layerName=None):
         return self.wafer.bg(layerName)
-    
-    #get layer from wafer 
-    def lyr(self,layerName):
+
+    # Get layer from wafer 
+    def lyr(self, layerName):
         return self.wafer.lyr(layerName)
 
-   
 # ===============================================================================
 #  STRUCTURE CLASS  
 #       Coordinate system. keeps track of current location and direction, as well as any defaults
@@ -691,40 +824,7 @@ class Chip7mm(Chip):
                     Structure(self,start=(500,self.height-700),direction=315,defaults=self.defaults)]
         if wafer.frame:
             self.add(dxf.rectangle(self.center,6000,6000,layer=wafer.lyr('FRAME'),halign = const.CENTER,valign = const.MIDDLE,linetype='DOT'))
-
-# ===============================================================================
-#  7mm CHIP CLASS, specific for fluxonium
-#       chip with 8 structures corresponding to the launcher positions
-#       NOTE: chip size still needs to be set in the wafer settings, this just determines structure location
-# ===============================================================================
-
-class ChipHelin(Chip):
-    def __init__(self,wafer,chipID,layer,structures=None,defaults=None):
-        Chip.__init__(self,wafer,chipID,layer,structures=structures)
-        self.defaults = {'w':10, 's':5, 'radius':25,'r_out':0,'r_ins':0}
-        if defaults is not None:
-            #self.defaults = defaults.copy()
-            for d in defaults:
-                self.defaults[d]=defaults[d]
-        if structures is not None:
-            #override default structures
-            self.structures = structures
-        else:
-            self.structures = [#hardwired structures
-                    Structure(self,start=(800,self.height/2 - 995),direction=0,defaults=self.defaults),
-                    Structure(self,start=(800,self.height/2 + 1005),direction=0,defaults=self.defaults),
-                    Structure(self,start=(self.width / 2 - 1905, self.height-800), direction=270, defaults=self.defaults),
-                    Structure(self,start=(self.width / 2 - 5, self.height-800), direction=270,defaults=self.defaults),
-                    Structure(self,start=(self.width / 2 + 1895, self.height-800), direction=270,defaults=self.defaults),
-                    Structure(self,start=(self.width-800, self.height / 2 + 1005), direction=180,defaults=self.defaults),
-                    Structure(self,start=(self.width-800, self.height / 2 - 995), direction=180, defaults=self.defaults),
-                    Structure(self,start=(self.width / 2 + 1895, 800), direction=90,defaults=self.defaults),
-                    Structure(self,start=(self.width / 2 - 5,    800), direction=90,defaults=self.defaults),
-                    Structure(self,start=(self.width / 2 - 1905, 800), direction=90,defaults=self.defaults)]
-        if wafer.frame:
-            self.add(dxf.rectangle(self.center,6000,6000,layer=wafer.lyr('FRAME'),halign = const.CENTER,valign = const.MIDDLE,linetype='DOT'))
-
-
+            
 # ===============================================================================
 #  10mm CHIP CLASS  
 #       chip with 8 structures corresponding to the launcher positions
@@ -868,32 +968,6 @@ class ChipLL_20port(Chip):
             ]
 
 
-class Linqer_36Port(Chip):
-    """
-    36 ports, 10.15mm chip for the linker 
-    """
-    def __init__(self, wafer, chipID, layer, structures=None, defaults=None, FRAME_NAME='FRAME'):
-        Chip.__init__(self,wafer,chipID,layer,structures=structures, FRAME_NAME=FRAME_NAME)
-        self.defaults = {'w':10, 's':6, 'radius':50,'r_out':0,'r_ins':0}
-        if defaults is not None:
-            #self.defaults = defaults.copy()
-            for d in defaults:
-                self.defaults[d]=defaults[d]
-        if structures is not None:
-            #override default structures
-            self.structures = structures
-        else:
-            self.structures = [#hardwired structures
-                Structure(self,start=(100,1600 + i*850),direction=0,defaults=self.defaults) for i in range(9)] + \
-                [Structure(self,start=(1600 + i*850,self.height - 100 ),direction=-90,defaults=self.defaults) for i in range(9)] + \
-                [Structure(self,start=(self.width - 100 ,1600 + i*850 ),direction=180,defaults=self.defaults) for i in range(9)][::-1] + \
-                [Structure(self,start=(1600 + i*850 ,100 ),direction=90,defaults=self.defaults) for i in range(9)][::-1]
-
-
-
-
-
 # ===============================================================================
 #  END CLASS DEFINITIONS   
 # ===============================================================================
-
