@@ -1,0 +1,336 @@
+﻿Folder PATH listing for volume S
+Volume serial number is 74F5-7A2F
+S:.
+|   batch.log
+|   dcLib.py
+|   Entities.py
+|   ezdxftestinfothing.py
+|   fluxoniumLib.py
+|   fluxoniumLib_newandbroken.py
+|   junctionLib.py
+|   junctionLib_old.py
+|   markerLib.py
+|   MaskLib.py
+|   MaskLib_old.py
+|   microwaveLib.py
+|   mmWaveLib.py
+|   pyrightconfig.json
+|   qubitLib.py
+|   qubitLib_old.py
+|   resonatorLib.py
+|   utilities.py
+|   __init__.py
+|   point_logger.py
+|   check_off_grid_points.py
+|   check_snap_grid.py
+|   .gitignore
+|   local-version-structure.txt
+|   
++---.vscode
+|       settings.json
+|       
++---example
+|       3DMM_Rutgers1_Weak_Coupled_Transmon.py
+|       3DMultimodeExample.py
+|       CPWResonatorExample.py
+|       JellyfishResonatorExample.py
+|       ReflectionQubitExample.py
+|       StructuresTest.py
+|       __init__.py
+|       
++---Localonly
+|   |   20May_Graphene_wGate.py
+|   |   20May_Graphene_wGate_rectangle.py
+|   |   333-era@elionix.com.txt
+|   |   3DMM_Rutgers1_Weak_Coupled_Transmon.py
+|   |   3DMultimodeExample.py
+|   |   beamer_beamer_flow_dt_jan25_2_w_PEC.ftxt
+|   |   beamer_beamer_flow_reinhold_8_2_w_PEC.ftxt
+|   |   Calculate RN_EJ.ipynb
+|   |   c_smon_2 (1).gds
+|   |   design_snails_katerinaUTA.ipynb
+|   |   design_snails_katerinaUTA_Tom.ipynb
+|   |   dir_test.py
+|   |   Dolan+Bridge+Josephson+Junctions.doc
+|   |   dt_jan25_2.gds
+|   |   DXF4SNAILs_Tom.dxf
+|   |   dxf_labelmaker.py
+|   |   Elionix_training_dosearray.py
+|   |   fab_walkthrough.pptx
+|   |   Fluxonium_v0_Tom.py
+|   |   from PIL import Image.py
+|   |   fullTALlist_2025-01-11.txt
+|   |   GenerateFluxoniumTestWaferExample.ipynb
+|   |   junctionLib.py
+|   |   LargeJJarray_Prathu.py
+|   |   maskLib.zip
+|   |   microwaveLib_examples.py
+|   |   Optical_Ebeam_ionmill_Array_Prathu.py
+|   |   Optical_Ebeam_ionmill_DA.py
+|   |   Optical_Ebeam_ionmill_DA_Tom - Copy.py
+|   |   Optical_Ebeam_ionmill_DA_Tom.py
+|   |   output_foldersingle_chip_wafer_CHIP_chip1.dxf
+|   |   points_list.txt
+|   |   RU_tmonarray_doses.txt
+|   |   single squill chip v1.py
+|   |   SmallJJs_LargeJJs_snails_array_Prathu.py
+|   |   smallJJ_bigJJ_math.ipynb
+|   |   SmallJJ_dosearray_Prathu.py
+|   |   snailmonv2_ezdxf_copliot.py
+|   |   SNAILmon_nomarks_nosnail.py
+|   |   Snailmon_nomarks_withsnail.gds
+|   |   SNAILmon_nomarks_withsnail.py
+|   |   SNAILmon_v2_marks_nosnail.py
+|   |   SNAILmon_v2_marks_withsnail.py
+|   |   SNAILmon_v2_marks_withsnail_prathu.py
+|   |   SNAILmon_v2_RU.py
+|   |   SNAILmon_v2_RU_dosearray.py
+|   |   SNAILmon_v2_RU_dosearray_largeJJ.py
+|   |   snail_recipe-1.pdf
+|   |   SQUILL_4SNAILs_Tom.py
+|   |   SQUILL_4SNAILs_TomRUTlabel gridtest.py
+|   |   SQUILL_4SNAILs_TomRUTlabel.py
+|   |   SQUILL_4SNAILs_TomUTA.py
+|   |   SQUILL_SNAIL_Tom.py
+|   |   TALlist.txt
+|   |   text_with_start_point.dxf
+|   |   TmonDoseArray.py
+|   |   TmonDoseArrayPrathu.py
+|   |   UTA_tmonarray.txt
+|   |   __init__.py
+|   |   
+|   +---Archive
+|   |       20250620_SQUILL_4SNAILS_v2_old.gds
+|   |       check_ezdxf.py
+|   |       grid_check.py
+|   |       
+|   +---chip_label_dxfs
+|   |       G8.dxf
+|   |       
+|   +---DXF
+|   |       20250619_SQUILL_4SNAILS_UTA_v1.gds
+|   |       20250619_SQUILL_4SNAILS_UTA_v1_a.gds
+|   |       20250619_SQUILL_4SNAILS_UTA_v1_old.gds
+|   |       20250619_SQUILL_4SNAILS_UTA_v1_smallfile.gds
+|   |       20250619_SQUILL_4SNAILS_v0.gds
+|   |       20250619_SQUILL_4SNAILS_v1.gds
+|   |       3DMultimodeExample.dxf
+|   |       3DMultimodeExample_CHIP_3DMM2_CHIP1.dxf
+|   |       3DMultimodeExample_CHIP_3DMM2_CHIP15.dxf
+|   |       4in_vs_2in_estimated.png
+|   |       4SNAILs_Tom.dxf
+|   |       4SNAILs_Tom1_90deg.dxf
+|   |       4SNAILs_Tom1_90deg.gds
+|   |       4SNAILs_Tom1_90deg_layerswrong.gds
+|   |       4SNAILs_Tom1_90deg_old.dxf
+|   |       4SNAILs_Tom2old_90deg - Copy.gds
+|   |       4SNAILs_Tom2_90deg.gds
+|   |       4SNAILs_Tom_merged - Copy.dxf
+|   |       4SNAILs_Tom_merged.dxf
+|   |       4SNAILs_Tom_merged.gds
+|   |       4SNAILs_Tom_merged2.gds
+|   |       4SNAILs_Tom_merged3 - Copy.gds
+|   |       4SNAILs_Tom_merged3.gds
+|   |       4SNAILs_Tom_merged_good_backup.dxf
+|   |       4SNAIL_RUTlabel.dxf
+|   |       4SNAIL_UTA.dxf
+|   |       dosearraywafer.dxf
+|   |       dosearraywafer2.dxf
+|   |       dosearraywafer2_CHIP_dosearraychip.dxf
+|   |       dosearraywafer_CHIP_BLANK.dxf
+|   |       dosearraywafer_CHIP_dosearraychip.dxf
+|   |       dosearraywafer_CHIP_dosearraychip_withUTAstuff.dxf
+|   |       dosearraywafer_prathu.dxf
+|   |       dosearraywafer_prathu_CHIP_dosearraychip.dxf
+|   |       dt_jan25_2.gds
+|   |       dwgviewr.err
+|   |       dxfGrapheneDevice_w_Gate_Fab1_2.dxf
+|   |       dxfGrapheneDevice_w_Gate_Fab1_2.gds
+|   |       dxfGrapheneDevice_w_Gate_Fab1_2_withframe.gds
+|   |       ElionixTransmonDoseArray_ChipA.dxf
+|   |       ElionixTransmonDoseArray_ChipA_CHIP_dosearraychip.dxf
+|   |       example_wafer_CHIP_example_chip.dxf
+|   |       fluxonium_wafer.dxf
+|   |       fluxonium_wafer_CHIP_BLANK.dxf
+|   |       fluxonium_wafer_CHIP_fluxoniumchip.dxf
+|   |       fourinch_snail_alllayersJ1orJ2_prathu_080525.gds
+|   |       fourinch_snail_alllayers_prathu_052025.dxf
+|   |       fourinch_snail_alllayers_prathu_052025_CHIP_sv3o_waferold1.dxf
+|   |       fourinch_snail_alllayers_withgoldmarks2_prathu_052325.dxf
+|   |       fourinch_snail_alllayers_withgoldmarks2_prathu_052325_CHIP_sv3o_waferold1.dxf
+|   |       fourinch_snail_alllayers_withgoldmarks2_prathu_072525.dxf
+|   |       fourinch_snail_alllayers_withgoldmarks2_prathu_072525_CHIP_BLANK.dxf
+|   |       fourinch_snail_alllayers_withgoldmarks2_prathu_072525_CHIP_sv3o_chipold0.dxf
+|   |       fourinch_snail_alllayers_withgoldmarks2_prathu_072525_CHIP_sv3o_waferold1.dxf
+|   |       fourinch_snail_allopticallayers_noframe_prathu_052025.gds
+|   |       fourinch_snail_allopticallayers_prathu_052025.gds
+|   |       fourinch_snail_firstoptical layer_noTiWmarks_prathu_09162015.gds
+|   |       fourinch_snail_firstoptical layer_noTiWmarks_prathu_onelayer_09162015.gds
+|   |       fourinch_snail_firstopticalwrite_nogoldmarkers_noframe_prathu_052025.gds
+|   |       fourinch_snail_globalandgoldmarkers_prathu_052025.gds
+|   |       fourinch_snail_goldmarkersonly_prathu_052025.gds
+|   |       fourinch_snail_goldmarks_diceborder_J1orJ2_prathu_072525.dxf
+|   |       fourinch_snail_goldmarks_diceborder_J1orJ2_prathu_072525.gds
+|   |       gdsconv.py
+|   |       LargeJJ_array_wafer_Prathu.dxf
+|   |       LargeJJ_array_wafer_Prathu_CHIP_BLANK.dxf
+|   |       LargeJJ_array_wafer_Prathu_CHIP_LJJarraychip.dxf
+|   |       LargeJJ_array_wafer_Prathu_CHIP_OneLoopLead.dxf
+|   |       LargeJJ_array_wafer_Prathu_CHIP_OnePad.dxf
+|   |       LargeJJ_array_wafer_Prathu_CHIP_OnePadsAndLoopLead.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipF1.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipF1_CHIP_LJJarraychip.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipF1_CHIP_OneLoopLead.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipF1_CHIP_OnePad.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipF1_CHIP_OnePadsAndLoopLead.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipF3.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipF3_CHIP_LJJarraychip.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipF3_CHIP_OneLoopLead.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipF3_CHIP_OnePad.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipF3_CHIP_OnePadsAndLoopLead.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipG2.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipG2_CHIP_LJJarraychip.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipG2_CHIP_OneLoopLead.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipG2_CHIP_OnePad.dxf
+|   |       LargeJJ_dosearray_wafer_Prathu_ChipG2_CHIP_OnePadsAndLoopLead.dxf
+|   |       LJJarraywafer.dxf
+|   |       LJJarraywafer_CHIP_LJJarraychip.dxf
+|   |       LJJarraywafer_Tom.dxf
+|   |       LJJarraywafer_Tom_CHIP_LJJarraychip.dxf
+|   |       maskLib.lnk
+|   |       microwaveLib_demo_CHIP_microwaveLib_chip.dxf
+|   |       micrwaveLib_demo_CHIP_microwaveLib_chip.dxf
+|   |       onetransmon.dxf
+|   |       Optical_Ebeam_ionmill_DA.dxf
+|   |       Optical_Ebeam_ionmill_DA_CHIP_sv3o_wafer1.dxf
+|   |       Optical_Ebeam_ionmill_DA_Prathu_042925.dxf
+|   |       Optical_Ebeam_ionmill_DA_Prathu_042925_CHIP_sv3o_wafer1.dxf
+|   |       Optical_Ebeam_ionmill_DA_Prathu_042925_first_write.dxf
+|   |       Optical_Ebeam_ionmill_DA_Prathu_042925_first_write.gds
+|   |       Optical_Ebeam_ionmill_DA_Prathu_042925_first_write_v2.gds
+|   |       Optical_Ebeam_ionmill_DA_Prathu_042925_second_write.dxf
+|   |       Optical_Ebeam_ionmill_DA_Prathu_042925_second_write.gds
+|   |       Optical_Ebeam_ionmill_DA_Prathu_042925_second_write_v2.gds
+|   |       Optical_Ebeam_ionmill_DA_Prathu_042925_third_write.dxf
+|   |       Optical_Ebeam_ionmill_DA_Prathu_050725_HCHIPS_shuntonly.gds
+|   |       Optical_Ebeam_ionmill_DA_Prathu_050725_HCHIPS_shunt_and_markers.gds
+|   |       Optical_Ebeam_ionmill_DA_Tom.dxf
+|   |       Optical_Ebeam_ionmill_DA_Tom_CHIP_1.dxf
+|   |       Optical_Ebeam_ionmill_DA_Tom_CHIP_BLANK.dxf
+|   |       Optical_Ebeam_ionmill_DA_Tom_CHIP_blank_chip_1.dxf
+|   |       Optical_Ebeam_ionmill_DA_Tom_CHIP_Chip_1.dxf
+|   |       Optical_Ebeam_ionmill_DA_Tom_CHIP_sv3o_wafer_Tom1.dxf
+|   |       Optical_Ebeam_ionmill_DA_Tom_CHIP_sv3o_wafer_Tom12.dxf
+|   |       RUsnailArray0.dxf
+|   |       RUsnailArray0_CHIP_BLANK.dxf
+|   |       RU_snailmon_chip.gds
+|   |       smallJJ_dosearraywafer_prathu_ChipE4.dxf
+|   |       smallJJ_dosearraywafer_prathu_ChipE4_CHIP_dosearraychip.dxf
+|   |       smallJJ_dosearraywafer_prathu_ChipF2.dxf
+|   |       smallJJ_dosearraywafer_prathu_ChipG1.dxf
+|   |       smallJJ_dosearraywafer_prathu_ChipG1_CHIP_dosearraychip.dxf
+|   |       smallJJ_dosearraywafer_prathu_ChipG1_CHIP_dosearraychip.gds
+|   |       smallJJ_dosearraywafer_prathu_ChipG3.dxf
+|   |       smallJJ_dosearraywafer_prathu_ChipG3_CHIP_dosearraychip.dxf
+|   |       smallJJ_dosearraywafer_prathu_ChipG7.dxf
+|   |       smallJJ_dosearraywafer_prathu_ChipG7_CHIP_dosearraychip.dxf
+|   |       smallJJ_dosearraywafer_prathu_ChipG8.dxf
+|   |       smallJJ_dosearraywafer_prathu_ChipG8_CHIP_dosearraychip.dxf
+|   |       smallJJ_dosearray_ChipF2_v2.dxf
+|   |       SnailmonExample.dxf
+|   |       SnailmonExample_CHIP_snailmon_CHIP1.dxf
+|   |       Snailmon_marks.dxf
+|   |       Snailmon_marks_CHIP_snailmon_CHIP1.dxf
+|   |       Snailmon_noJJlayer.dxf
+|   |       Snailmon_noJJlayer.gds
+|   |       Snailmon_nomarks.dxf
+|   |       Snailmon_nomarks.gds
+|   |       Snailmon_nomarkstest.gds
+|   |       Snailmon_nomarks_CHIP_snailmon_CHIP1.dxf
+|   |       Snailmon_nomarks_nosnail.dxf
+|   |       Snailmon_nomarks_nosnail_backup.dxf
+|   |       Snailmon_nomarks_nosnail_CHIP_snailmon_CHIP1.dxf
+|   |       Snailmon_test.dxf
+|   |       Snailmon_test_CHIP_Snailmon_chip1.dxf
+|   |       SQUILL_SNAIL_singlechip.dxf
+|   |       SQUILL_SNAIL_singlechip.gds
+|   |       SQUILL_SNAIL_Tom.dxf
+|   |       SQUILL_SNAIL_Tom_CHIP_sv3o_waferold1.dxf
+|   |       SQUILL_SNAIL_Tom_CHIP_sv3o_waferold1.gds
+|   |       SQUILL_SNAIL_Tom_CHIP_sv3o_waferold1_modded.dxf
+|   |       SQUILL_SNAIL_Tom_CHIP_sv3o_waferold1_snapsave.gds
+|   |       SQUILL_SNAIL_Tom_v1 - Copy.dxf
+|   |       SQUILL_SNAIL_Tom_v1.dxf
+|   |       SQUILL_SNAIL_Tom_v1.gds
+|   |       SQUILL_SNAIL_Tom_v1.lyp
+|   |       SQUILL_SNAIL_Tom_v1_LYP.lyp
+|   |       SQUILL_SNAIL_Tom_v1_snapped.gds
+|   |       SQUILL_SNAIL_Tom_v1_updated.gds
+|   |       SQUILL_SNAIL_Tom_v1_updated_bak.gds
+|   |       sv3opt.dxf
+|   |       sv3opt.gds
+|   |       sv3opt_1jj.dxf
+|   |       sv3opt_1jj.gds
+|   |       sv3opt_CHIP_sv3o_wafer1.dxf
+|   |       sv3opt_nosnail.dxf
+|   |       sv3opt_nosnail.gds
+|   |       sv3opt_nosnail_CHIP_sv3o_wafer1.dxf
+|   |       sv3opt_nosnail_ezdxf.dxf
+|   |       sv3opt_nosnail_ezdxf_CHIP_sv3o_wafer_ezdxf1.dxf
+|   |       sv3opt_withsnail.dxf
+|   |       sv3opt_withsnailold_1.dxf
+|   |       sv3opt_withsnailold_1_CHIP_sv3o_waferold1.dxf
+|   |       sv3opt_withsnail_1.dxf
+|   |       sv3opt_withsnail_1_CHIP_BLANK.dxf
+|   |       sv3opt_withsnail_1_CHIP_sv3o_chip0.dxf
+|   |       sv3opt_withsnail_1_CHIP_sv3o_wafer1.dxf
+|   |       sv3opt_withsnail_CHIP_sv3o_wafer1.dxf
+|   |       sv3_withsnail_1.dxf
+|   |       sv3_withsnail_1_CHIP_sv3_chip0.dxf
+|   |       TmonDA.dxf
+|   |       TmonDA_CHIP_tmonDA_wafer1.dxf
+|   |       transmon_dosearray_02272025_ChipA3.dxf
+|   |       transmon_dosearray_02272025_ChipA3.gds
+|   |       UTAlabels.gds
+|   |       
+|   +---SQUILL design info
+|   |       2023 readme.txt
+|   |       sample_designs.gds
+|   |       SQP2.0 - BISQuit2 and BISQuit8 - SQUILL Foundry.pdf
+|   |       SQP2.0 GDS Layers and Purposes (SQUILL Foundry - BISQuit2_8).pdf
+|   |       SQUILL Design Guides and Package Dimensions.pdf
+|   |       
+|   \---__pycache__
+|           junctionLib.cpython-39.pyc
+|           SQUILL_SNAIL_Tom.cpython-311.pyc
+|           
+\---__pycache__
+        Entities.cpython-311.pyc
+        Entities.cpython-37.pyc
+        Entities.cpython-39.pyc
+        fluxoniumLib.cpython-311.pyc
+        fluxoniumLib.cpython-39.pyc
+        junctionLib.cpython-311.pyc
+        junctionLib.cpython-37.pyc
+        junctionLib.cpython-39.pyc
+        markerLib.cpython-311.pyc
+        markerLib.cpython-37.pyc
+        markerLib.cpython-39.pyc
+        MaskLib.cpython-311.pyc
+        MaskLib.cpython-312.pyc
+        MaskLib.cpython-37.pyc
+        MaskLib.cpython-39.pyc
+        microwaveLib.cpython-311.pyc
+        microwaveLib.cpython-37.pyc
+        microwaveLib.cpython-39.pyc
+        point_logger.cpython-311.pyc
+        qubitLib.cpython-311.pyc
+        qubitLib.cpython-37.pyc
+        qubitLib.cpython-39.pyc
+        utilities.cpython-311.pyc
+        utilities.cpython-37.pyc
+        utilities.cpython-39.pyc
+        __init__.cpython-311.pyc
+        __init__.cpython-312.pyc
+        __init__.cpython-39.pyc
+        
